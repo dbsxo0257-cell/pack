@@ -39,6 +39,11 @@
 | humanizer | humanizer | blader/humanizer |
 | claude-code-setup | claude-plugins-official | anthropics/claude-plugins-official |
 | figma | claude-plugins-official | anthropics/claude-plugins-official |
+| frontend-design | claude-plugins-official | anthropics/claude-plugins-official |
+
+- frontend-design (2026-12-09 추가): 교사노트 디자인 작업용. claude.ai 디렉터리에서 계정으로 켤 수도 있지만, 사용자가 스크립트로 바로 설치되길 원해서 넣음. 계정에서도 켜면 같은 기능이 두 번 들어올 수 있음.
+- frontend-design은 "눈에 띄는 디자인" 쪽으로 이끌어서 교사노트의 "단순하게, 기준값 안에서" 원칙과 부딪힐 수 있음. 새 화면을 처음 잡을 때만 쓰고, `main.css` 기준값을 지키라고 같이 말할 것.
+- **뺀 것: design** (anthropics/knowledge-work-plugins). 설치해 보니 Slack, Notion, Linear, Atlassian, Intercom 연결이 "로그인 필요"로 계속 뜨고 Asana는 연결 오류가 나서, 사용자 결정으로 제외하고 이 PC에서도 지움(마켓플레이스 포함).
 
 ## 테스트 기록 (2026-12-09, Windows 11, Claude Code 2.1.335)
 

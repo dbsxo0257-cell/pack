@@ -8,7 +8,7 @@
 | humanizer | AI 티 나는 글을 다듬는 플러그인 (GitHub: blader/humanizer) |
 | claude-code-setup | Claude Code 자동화 추천 (Anthropic 공식) |
 | figma | Figma 연동 (Anthropic 공식 목록) |
-| CLAUDE.md | 전역 규칙 → `%USERPROFILE%\.claude\CLAUDE.md` |
+| frontend-design | 화면을 새로 만들 때 디자인 완성도 높이기 (Anthropic) || CLAUDE.md | 전역 규칙 → `%USERPROFILE%\.claude\CLAUDE.md` |
 
 ## 사용법
 

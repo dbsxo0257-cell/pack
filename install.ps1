@@ -6,7 +6,8 @@ $plugins = @(
     @{ name = 'ponytail';          market = 'ponytail';                repo = 'DietrichGebert/ponytail' },
     @{ name = 'humanizer';         market = 'humanizer';               repo = 'blader/humanizer' },
     @{ name = 'claude-code-setup'; market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' },
-    @{ name = 'figma';             market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' }
+    @{ name = 'figma';             market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' },
+    @{ name = 'frontend-design';   market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' }
 )
 
 # 1. claude 실행 파일 찾기: PATH에 있으면 그것, 없으면 데스크톱 앱에 들어 있는 최신 버전
