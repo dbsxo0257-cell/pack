@@ -1,0 +1,28 @@
+# Claude 설정 휴대용 패키지
+
+새 PC에서 아래를 한 번에 설치합니다. 이미 설치된 PC에서 다시 실행하면 최신 버전으로 업데이트합니다.
+
+| 항목 | 내용 |
+|---|---|
+| ponytail | 코드를 가장 단순하게 쓰게 하는 플러그인 (GitHub: DietrichGebert/ponytail) |
+| humanizer | AI 티 나는 글을 다듬는 플러그인 (GitHub: blader/humanizer) |
+| claude-code-setup | Claude Code 자동화 추천 (Anthropic 공식) |
+| figma | Figma 연동 (Anthropic 공식 목록) |
+| CLAUDE.md | 전역 규칙 → `%USERPROFILE%\.claude\CLAUDE.md` |
+
+## 사용법
+
+1. 새 PC에 Claude 데스크톱 앱을 설치하고, 로그인한 뒤 **Code 탭을 한 번 엽니다** (그래야 Claude Code가 설치됩니다).
+2. 이 폴더를 통째로 복사합니다 (USB, 메일, 클라우드 어디든).
+3. `install.bat`을 더블클릭합니다.
+4. 끝나면 Claude 앱을 껐다 켭니다.
+
+인터넷이 필요합니다. 플러그인은 실행할 때마다 GitHub에서 최신 버전을 받아 옵니다.
+
+## 알아둘 점
+
+- **CLAUDE.md**: 그 PC에 이미 다른 내용의 CLAUDE.md가 있으면 `CLAUDE.md.bak-날짜`로 백업한 뒤 덮어씁니다.
+- **규칙을 바꿨다면**: 이 폴더의 `CLAUDE.md`도 같이 고쳐야 다음 PC에 반영됩니다.
+- **Figma**: 처음 쓸 때 Figma 로그인 창이 뜹니다. claude.ai 계정에 Figma 커넥터를 이미 연결해 두었다면 기능이 겹칠 수 있습니다.
+- **플러그인 추가**: `install.ps1` 맨 위 `$plugins` 목록에 한 줄 추가하면 됩니다.
+- **공용 PC**: 다 쓰고 나서 지우려면 `%USERPROFILE%\.claude` 폴더를 삭제하면 됩니다.
