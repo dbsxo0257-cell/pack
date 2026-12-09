@@ -22,6 +22,7 @@
 | `install.ps1` | 실제 설치 스크립트. UTF-8 **BOM 포함**으로 저장해야 함 (Windows PowerShell 5.1에서 한글이 깨지는 걸 막기 위해) |
 | `CLAUDE.md` | 전역 규칙. `%USERPROFILE%\.claude\CLAUDE.md`로 복사됨 |
 | `README.md` | 사용법 |
+| `install-dev.bat` / `install-dev.ps1` | 앱 개발용 프로그램 설치 (아래 「개발 도구 설치」) |
 
 ## install.ps1 동작
 
@@ -56,6 +57,18 @@
 - figma: 처음 쓸 때 Figma 로그인(OAuth)이 필요함. claude.ai 계정의 Figma 커넥터와 기능이 겹칠 수 있음
 - claude-code-setup: claude.ai 계정에도 켜져 있어서 중복으로 들어올 수 있음. 명령이 두 번 보이면 `claude plugin uninstall claude-code-setup@claude-plugins-official`로 로컬 쪽을 지우면 됨
 - ponytail: 설정 4개가 비어 있다는 안내가 뜨지만 기본값으로 동작함. 작업 기록을 `~/.config/ponytail/band/`에 CSV로 남기는 기능이 기본으로 켜져 있음 (외부로 전송하지는 않음)
+
+## 개발 도구 설치: install-dev.ps1 (2026-12-09 추가)
+
+교사노트(`my-desk`, Electron + React + electron-vite) 개발용 프로그램을 설치한다. 플러그인 설치(`install.ps1`)와 나눈 이유는 모든 PC가 개발용은 아니고, 관리자 권한이 없는 PC도 있기 때문이다.
+
+- winget ID: `OpenJS.NodeJS.LTS`, `Git.Git`, `Microsoft.VisualStudioCode`, `Anthropic.Claude`, `Figma.Figma`
+- 동작: `winget list --id <ID> -e`가 0으로 끝나면(이미 설치됨) 건너뛰고, 아니면 `winget install`을 실행한다. 이미 설치된 프로그램은 **업데이트하지 않는다** (실행 중인 앱을 끄지 않기 위해).
+- 설치 후 PATH를 다시 읽고 VS Code ESLint 확장(`dbaeumer.vscode-eslint`, 프로젝트의 `.vscode/extensions.json` 추천)을 설치한다.
+- **넣지 않은 것**: Visual Studio Build Tools와 Python. 앱 의존성에 컴파일이 필요한 모듈이 없어서 필요 없다(`package.json` 기준). 나중에 그런 모듈을 추가하면 다시 검토할 것.
+- **넣지 않은 것**: 앱 코드 내려받기. 이 PC의 `my-desk`는 git 저장소가 아니라서 받아올 주소가 없다. `src/main/sync-config.js`(구글 동기화 열쇠)는 GitHub에 절대 올리지 않는다.
+- 테스트 (2026-12-09, 이 PC): 문법 오류 0건, 종료 코드 0. 5개 모두 "이미 설치됨", ESLint 확장은 새로 설치됨(v3.0.34).
+- **아직 테스트하지 않은 것**: 프로그램이 하나도 없는 PC, 관리자 권한이 없는 PC
 
 ## 바꾸는 방법
 

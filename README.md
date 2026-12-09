@@ -19,6 +19,23 @@
 
 인터넷이 필요합니다. 플러그인은 실행할 때마다 GitHub에서 최신 버전을 받아 옵니다.
 
+## 앱 개발 PC라면: install-dev.bat
+
+교사노트(Electron 앱) 개발에 필요한 프로그램을 설치합니다. 이미 있는 건 건너뜁니다.
+
+| 프로그램 | 용도 |
+|---|---|
+| Node.js LTS | `npm install`, `npm run dev`, 빌드 |
+| Git | 코드 받기, GitHub 올리기 |
+| VS Code + ESLint 확장 | 편집기 |
+| Claude 데스크톱 앱 | Claude Code |
+| Figma | 디자인 |
+
+- 순서: `install-dev.bat` → Claude 앱을 열고 Code 탭을 한 번 열기 → `install.bat`
+- 실행하면 각 프로그램의 사용 약관에 동의한 것으로 처리됩니다(winget 옵션).
+- 실패하면 `install-dev.bat`을 오른쪽 클릭해서 **관리자 권한으로 실행**하세요. 학교 PC처럼 관리자 권한이 없으면 Node.js와 Git이 설치되지 않을 수 있습니다.
+- 앱 코드는 받아오지 않습니다. 구글 동기화 열쇠(`src/main/sync-config.js`)는 GitHub에 올리면 안 되므로, 필요하면 USB로 따로 옮기세요.
+
 ## 알아둘 점
 
 - **CLAUDE.md**: 그 PC에 이미 다른 내용의 CLAUDE.md가 있으면 `CLAUDE.md.bak-날짜`로 백업한 뒤 덮어씁니다.
