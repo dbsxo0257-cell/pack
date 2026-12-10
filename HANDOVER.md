@@ -91,6 +91,7 @@ Microsoft가 만든 MIT 라이선스 도구. PDF, Word, 엑셀, 파워포인트,
   - install-dev 전체 실행: 종료 코드 0, PATH 중복 추가 없음
 - **안 되는 것**: 한글(HWP, HWPX) 파일은 지원 목록에 없다.
 - **아직 테스트하지 않은 것**: Python이 전혀 없는 PC에서 Python 설치 관리자 → 3.13 → markitdown까지 처음부터 설치되는지
+- **CLAUDE.md 규칙 (2026-12-10 추가)**: "Word·엑셀·파워포인트 파일은 markitdown으로 바꿔서 읽을 것". Claude가 이 파일들을 직접 읽지 못해서 넣었다. install-dev를 실행하지 않은 PC에는 markitdown이 없으므로, 그런 PC에서는 Claude가 명령을 못 찾고 다른 방법으로 읽게 된다.
 
 ## 바꾸는 방법
 
