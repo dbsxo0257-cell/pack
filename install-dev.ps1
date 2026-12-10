@@ -6,7 +6,8 @@ $apps = @(
     @{ id = 'Git.Git';                    what = 'Git (코드 받기, GitHub 올리기)' },
     @{ id = 'Microsoft.VisualStudioCode'; what = 'VS Code (편집기)' },
     @{ id = 'Anthropic.Claude';           what = 'Claude 데스크톱 앱' },
-    @{ id = 'Figma.Figma';                what = 'Figma (디자인)' }
+    @{ id = 'Figma.Figma';                what = 'Figma (디자인)' },
+    @{ id = 'Python.PythonInstallManager'; what = 'Python 설치 관리자 (markitdown용)' }
 )
 
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
@@ -35,9 +36,33 @@ if (Get-Command code -ErrorAction SilentlyContinue) {
     $failed += 'ESLint 확장 (VS Code를 찾지 못함)'
 }
 
+# markitdown: 문서(PDF, Word, 엑셀, 파워포인트)를 마크다운 글로 바꾸는 Microsoft 도구.
+# 최신 버전이 Python 3.15를 지원하지 않아서(<3.15) 3.13 전용 폴더(venv)에 설치하고, 실행할 때마다 최신으로 업데이트한다.
+Write-Host "`n== markitdown" -ForegroundColor Cyan
+$md = Join-Path $env:LOCALAPPDATA 'markitdown'
+if (-not (Get-Command py -ErrorAction SilentlyContinue)) {
+    $failed += 'markitdown (Python 설치 관리자를 찾지 못함)'
+} else {
+    if (-not ((py list) -match '^3\.13')) { py install 3.13 -y }
+    if (-not (Test-Path "$md\venv\Scripts\python.exe")) { py -V:3.13 -m venv "$md\venv" }
+    & "$md\venv\Scripts\python.exe" -m pip install -q --upgrade "markitdown[all]"
+    if ($LASTEXITCODE -ne 0) {
+        $failed += 'markitdown'
+    } else {
+        # bin에는 markitdown만 둔다: venv\Scripts를 PATH에 넣으면 python, pip까지 3.13으로 바뀌기 때문
+        New-Item -ItemType Directory -Force "$md\bin" | Out-Null
+        Set-Content "$md\bin\markitdown.cmd" -Encoding ascii -Value '@"%LOCALAPPDATA%\markitdown\venv\Scripts\markitdown.exe" %*'
+        $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+        if (($userPath -split ';') -notcontains "$md\bin") {
+            [Environment]::SetEnvironmentVariable('Path', ($userPath.TrimEnd(';') + ";$md\bin"), 'User')
+        }
+        & "$md\venv\Scripts\markitdown.exe" --version
+    }
+}
+
 if ($failed) {
     Write-Host "`n실패: $($failed -join ', ')" -ForegroundColor Red
     Write-Host "관리자 권한이 필요할 수 있습니다. install-dev.bat을 오른쪽 클릭 → '관리자 권한으로 실행'으로 다시 해 보세요."
     exit 1
 }
-Write-Host "`n완료. 새 PowerShell 창을 열어야 node, git 명령이 잡힙니다." -ForegroundColor Green
+Write-Host "`n완료. 새 PowerShell 창을 열어야 node, git, markitdown 명령이 잡힙니다." -ForegroundColor Green

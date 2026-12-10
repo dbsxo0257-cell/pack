@@ -70,10 +70,27 @@
 - winget ID: `OpenJS.NodeJS.LTS`, `Git.Git`, `Microsoft.VisualStudioCode`, `Anthropic.Claude`, `Figma.Figma`
 - 동작: `winget list --id <ID> -e`가 0으로 끝나면(이미 설치됨) 건너뛰고, 아니면 `winget install`을 실행한다. 이미 설치된 프로그램은 **업데이트하지 않는다** (실행 중인 앱을 끄지 않기 위해).
 - 설치 후 PATH를 다시 읽고 VS Code ESLint 확장(`dbaeumer.vscode-eslint`, 프로젝트의 `.vscode/extensions.json` 추천)을 설치한다.
-- **넣지 않은 것**: Visual Studio Build Tools와 Python. 앱 의존성에 컴파일이 필요한 모듈이 없어서 필요 없다(`package.json` 기준). 나중에 그런 모듈을 추가하면 다시 검토할 것.
+- **넣지 않은 것**: Visual Studio Build Tools. 앱 의존성에 컴파일이 필요한 모듈이 없어서 필요 없다(`package.json` 기준). 나중에 그런 모듈을 추가하면 다시 검토할 것. (Python은 앱용이 아니라 markitdown용으로 2026-12-10에 추가됨, 아래 참고)
 - **넣지 않은 것**: 앱 코드 내려받기. 이 PC의 `my-desk`는 git 저장소가 아니라서 받아올 주소가 없다. `src/main/sync-config.js`(구글 동기화 열쇠)는 GitHub에 절대 올리지 않는다.
 - 테스트 (2026-12-09, 이 PC): 문법 오류 0건, 종료 코드 0. 5개 모두 "이미 설치됨", ESLint 확장은 새로 설치됨(v3.0.34).
 - **아직 테스트하지 않은 것**: 프로그램이 하나도 없는 PC, 관리자 권한이 없는 PC
+
+## markitdown (2026-12-10 추가, install-dev.ps1)
+
+Microsoft가 만든 MIT 라이선스 도구. PDF, Word, 엑셀, 파워포인트, HTML 등을 마크다운 글로 바꿔서 Claude가 문서를 정확하고 적은 사용량으로 읽게 한다.
+
+- **Python 3.13을 따로 쓰는 이유**: 최신 markitdown(0.1.8부터)은 PyPI에 `requires_python <3.15`로 되어 있어 Python 3.15를 지원하지 않는다. 3.15에 그냥 설치하면 pip가 조용히 초기 버전 0.0.2로 물러난다(실제로 겪음). 그래서 Python 설치 관리자(`py`)로 3.13을 추가하고 거기에 설치한다. 기본 `python`은 3.15 그대로다.
+- **설치 위치**: `%LOCALAPPDATA%\markitdown\venv` (3.13 전용 가상환경). 지울 때는 이 폴더와 사용자 PATH의 `%LOCALAPPDATA%\markitdown\bin`만 지우면 된다.
+- **명령 등록**: `%LOCALAPPDATA%\markitdown\bin\markitdown.cmd`만 사용자 PATH에 추가한다. `venv\Scripts`를 PATH에 넣으면 `python`, `pip`까지 3.13으로 바뀌어서 일부러 피했다. PATH에 이미 있으면 다시 추가하지 않는다.
+- **업데이트**: install-dev를 실행할 때마다 `pip install --upgrade "markitdown[all]"`로 최신으로 맞춘다.
+- **테스트 (2026-12-10, 이 PC)**: markitdown 0.1.10. 한글이 들어간 샘플 파일로 확인.
+  - Word: 제목이 `#`으로, 본문 문단 정상
+  - 엑셀: 시트 이름과 표가 마크다운 표로 정상
+  - 파워포인트: 슬라이드 번호, 제목, 본문 정상
+  - PDF: 글자는 정상이지만 **표는 표 모양이 아니라 줄글로** 나옴. 글꼴 정보 경고(`Could not get FontBBox...`)가 여러 줄 나오지만 결과에는 영향 없음
+  - install-dev 전체 실행: 종료 코드 0, PATH 중복 추가 없음
+- **안 되는 것**: 한글(HWP, HWPX) 파일은 지원 목록에 없다.
+- **아직 테스트하지 않은 것**: Python이 전혀 없는 PC에서 Python 설치 관리자 → 3.13 → markitdown까지 처음부터 설치되는지
 
 ## 바꾸는 방법
 

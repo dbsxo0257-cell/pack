@@ -30,6 +30,7 @@
 | VS Code + ESLint 확장 | 편집기 |
 | Claude 데스크톱 앱 | Claude Code |
 | Figma | 디자인 |
+| markitdown (Python 3.13 포함) | PDF·Word·엑셀·파워포인트를 마크다운 글로 바꾸기. 새 창에서 `markitdown 파일.pdf` |
 
 - 순서: `install-dev.bat` → Claude 앱을 열고 Code 탭을 한 번 열기 → `install.bat`
 - 실행하면 각 프로그램의 사용 약관에 동의한 것으로 처리됩니다(winget 옵션).
