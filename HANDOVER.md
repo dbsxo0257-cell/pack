@@ -29,7 +29,8 @@
 1. `claude` 실행 파일 찾기: PATH에 있으면 그것을 쓰고, 없으면 데스크톱 앱에 들어 있는 최신 버전(`%LOCALAPPDATA%\Claude-Data\*\claude-code\*\*\claude.exe`)을 씀
 2. 플러그인마다 `claude plugin install <이름> --marketplace <저장소>` 실행 (마켓플레이스가 없으면 자동 등록됨), 이어서 `claude plugin update`를 실행
    - 이미 설치된 플러그인에 install을 다시 하면 "already installed"로 **성공(종료 코드 0)** 처리되기 때문에 update를 항상 따로 실행함
-3. `CLAUDE.md`: 기존 파일과 내용이 다르면 `CLAUDE.md.bak-날짜시간`으로 백업한 뒤 덮어씀
+3. 한글고수 스킬(2026-12-11 추가): Git이 있으면 `~/.claude/skills/hangeul-gosu`에 선생님 저장소를 받음(있으면 `pull`, git 저장소가 아닌 폴더가 이미 있으면 건드리지 않고 건너뜀)
+4. `CLAUDE.md`: 기존 파일과 내용이 다르면 `CLAUDE.md.bak-날짜시간`으로 백업한 뒤 덮어씀
 
 ## 플러그인 목록
 
@@ -40,6 +41,7 @@
 | claude-code-setup | claude-plugins-official | anthropics/claude-plugins-official |
 | figma | claude-plugins-official | anthropics/claude-plugins-official |
 | frontend-design | claude-plugins-official | anthropics/claude-plugins-official |
+| unslop | heydamir | heydamir/unslop (2026-12-11 추가) |
 
 - frontend-design (2026-12-09 추가): 교사노트 디자인 작업용. claude.ai 디렉터리에서 계정으로 켤 수도 있지만, 사용자가 스크립트로 바로 설치되길 원해서 넣음. 계정에서도 켜면 같은 기능이 두 번 들어올 수 있음.
 - frontend-design은 "눈에 띄는 디자인" 쪽으로 이끌어서 교사노트의 "단순하게, 기준값 안에서" 원칙과 부딪힐 수 있음. 새 화면을 처음 잡을 때만 쓰고, `main.css` 기준값을 지키라고 같이 말할 것.
@@ -71,7 +73,7 @@
 - 동작: `winget list --id <ID> -e`가 0으로 끝나면(이미 설치됨) 건너뛰고, 아니면 `winget install`을 실행한다. 이미 설치된 프로그램은 **업데이트하지 않는다** (실행 중인 앱을 끄지 않기 위해).
 - 설치 후 PATH를 다시 읽고 VS Code ESLint 확장(`dbaeumer.vscode-eslint`, 프로젝트의 `.vscode/extensions.json` 추천)을 설치한다.
 - **넣지 않은 것**: Visual Studio Build Tools. 앱 의존성에 컴파일이 필요한 모듈이 없어서 필요 없다(`package.json` 기준). 나중에 그런 모듈을 추가하면 다시 검토할 것. (Python은 앱용이 아니라 markitdown용으로 2026-12-10에 추가됨, 아래 참고)
-- **넣지 않은 것**: 앱 코드 내려받기. 이 PC의 `my-desk`는 git 저장소가 아니라서 받아올 주소가 없다. `src/main/sync-config.js`(구글 동기화 열쇠)는 GitHub에 절대 올리지 않는다.
+- **넣지 않은 것**: 앱 코드 내려받기. `my-desk`는 비공개 GitHub 저장소(`dbsxo0257-cell/my-desk`)라 로그인이 필요해서 스크립트에 넣지 않았다. 새 PC에서는 Claude에게 「깃허브에서 다운받아」라고 한다. 구글 동기화 열쇠는 앱 ⚙ 설정에서 넣으며 코드 · GitHub에는 없다(예전 `src/main/sync-config.js`는 12-05부터 안 씀).
 - 테스트 (2026-12-09, 이 PC): 문법 오류 0건, 종료 코드 0. 5개 모두 "이미 설치됨", ESLint 확장은 새로 설치됨(v3.0.34).
 - **아직 테스트하지 않은 것**: 프로그램이 하나도 없는 PC, 관리자 권한이 없는 PC
 
@@ -92,6 +94,15 @@ Microsoft가 만든 MIT 라이선스 도구. PDF, Word, 엑셀, 파워포인트,
 - **안 되는 것**: 한글(HWP, HWPX) 파일은 지원 목록에 없다.
 - **아직 테스트하지 않은 것**: Python이 전혀 없는 PC에서 Python 설치 관리자 → 3.13 → markitdown까지 처음부터 설치되는지
 - **CLAUDE.md 규칙 (2026-12-10 추가)**: "Word·엑셀·파워포인트 파일은 markitdown으로 바꿔서 읽을 것". Claude가 이 파일들을 직접 읽지 못해서 넣었다. install-dev를 실행하지 않은 PC에는 markitdown이 없으므로, 그런 PC에서는 Claude가 명령을 못 찾고 다른 방법으로 읽게 된다.
+
+## 2026-12-11 추가 사항
+
+- **CLAUDE.md**: 규칙 6줄 추가(한국어 · 쉬운 말, 짧게, 테스트로 확인, 필요 없어진 부분 알리기, 별로인 것은 확실히, 질문에 답 없으면 다시 묻기) → 총 15줄. 이 PC의 `~/.claude/CLAUDE.md`와 같게 맞춤.
+- **unslop 플러그인**: `install.ps1` 목록에 추가(이 PC에서 쓰던 것).
+- **한글고수 스킬** (`install.ps1`): 교사노트 「한글 문서」가 개발 모드에서 `~/.claude/skills/hangeul-gosu`를 읽고, `scripts/vendor-hwp.ps1`이 여기서 도구를 복사한다. 저장소 https://github.com/dbsxo0257-cell/hangeul-gosu (원본은 yoorrard/hangeul-gosu, MIT).
+- **Python 3.15 + 꾸러미** (`install-dev.ps1`): Python 설치 관리자로 `py install 3.15`(이 PC의 `python`이 이 방식의 3.15.2) 후 `python -m pip install lxml python-hwpx olefile pypdf xlrd`. `vendor-hwp.ps1`이 Python **3.15.2 정확히 일치**를 요구하므로, winget이 나중에 더 높은 3.15.x를 주면 그 스크립트가 멈춘다(그때는 스크립트의 `$Ver`를 맞추거나 3.15.2를 직접 설치). 한글 문서를 안 만지는 PC에는 필요 없다.
+- **일부러 안 넣은 것**: 자동 정리 창 크기(`autoCompactWindow`, `settings.json`). 설정 파일을 합치는 코드가 필요하고 사용량에 영향이 있어서, 필요한 PC에서 `/autocompact`로 정한다.
+- **테스트 (2026-12-11, 이 PC)**: 스크립트 문법 검사, BOM 유지 확인, 한글고수 저장소를 임시 폴더에 받아 스킬 모양(`SKILL.md` · `tools`)과 `VERSION` 확인. **전체 설치(`install.ps1` · `install-dev.ps1`)를 실제로 돌려 보지는 않음**(이 PC는 이미 갖춰져 있어서 새 설치 흐름을 못 봄). 깨끗한 PC에서는 아직 시험하지 않았다.
 
 ## 바꾸는 방법
 

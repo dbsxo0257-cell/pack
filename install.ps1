@@ -7,7 +7,8 @@ $plugins = @(
     @{ name = 'humanizer';         market = 'humanizer';               repo = 'blader/humanizer' },
     @{ name = 'claude-code-setup'; market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' },
     @{ name = 'figma';             market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' },
-    @{ name = 'frontend-design';   market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' }
+    @{ name = 'frontend-design';   market = 'claude-plugins-official'; repo = 'anthropics/claude-plugins-official' },
+    @{ name = 'unslop';            market = 'heydamir';                repo = 'heydamir/unslop' }
 )
 
 # 1. claude 실행 파일 찾기: PATH에 있으면 그것, 없으면 데스크톱 앱에 들어 있는 최신 버전
@@ -34,7 +35,23 @@ foreach ($p in $plugins) {
     if ($LASTEXITCODE -ne 0) { $failed += $id }
 }
 
-# 3. 전역 규칙: 기존 파일이 다르면 백업해 두고 덮어씀
+# 3. 한글고수 스킬(교사노트 「한글 문서」와 한글 파일 작업용): 선생님 저장소를 스킬 폴더에 받음. 이미 있으면 최신으로
+$skill = Join-Path $env:USERPROFILE '.claude\skills\hangeul-gosu'
+Write-Host "`n== hangeul-gosu (스킬)" -ForegroundColor Cyan
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    $failed += 'hangeul-gosu (Git이 없음: install-dev.bat을 먼저 실행하고 새 창에서 다시 실행)'
+} elseif (Test-Path (Join-Path $skill '.git')) {
+    git -C $skill pull --ff-only -q
+    if ($LASTEXITCODE -ne 0) { $failed += 'hangeul-gosu 업데이트' }
+} elseif (Test-Path $skill) {
+    Write-Host "이미 폴더가 있어(git 저장소가 아님) 건너뜁니다: $skill"
+} else {
+    New-Item -ItemType Directory -Force (Split-Path $skill) | Out-Null
+    git clone -q --depth 1 https://github.com/dbsxo0257-cell/hangeul-gosu $skill
+    if ($LASTEXITCODE -ne 0) { $failed += 'hangeul-gosu 받기' }
+}
+
+# 4. 전역 규칙: 기존 파일이 다르면 백업해 두고 덮어씀
 $dir = Join-Path $env:USERPROFILE '.claude'
 $dst = Join-Path $dir 'CLAUDE.md'
 $src = Join-Path $PSScriptRoot 'CLAUDE.md'

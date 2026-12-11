@@ -8,7 +8,10 @@
 | humanizer | AI 티 나는 글을 다듬는 플러그인 (GitHub: blader/humanizer) |
 | claude-code-setup | Claude Code 자동화 추천 (Anthropic 공식) |
 | figma | Figma 연동 (Anthropic 공식 목록) |
-| frontend-design | 화면을 새로 만들 때 디자인 완성도 높이기 (Anthropic) || CLAUDE.md | 전역 규칙 → `%USERPROFILE%\.claude\CLAUDE.md` |
+| frontend-design | 화면을 새로 만들 때 디자인 완성도 높이기 (Anthropic) |
+| unslop | AI 티 나는 화면을 다듬는 디자인 플러그인 (GitHub: heydamir/unslop) |
+| hangeul-gosu (스킬) | 한글(HWPX) 문서 만들기·고치기, 교사노트 「한글 문서」 개발용 (GitHub: dbsxo0257-cell/hangeul-gosu) → `%USERPROFILE%\.claude\skills\hangeul-gosu`. Git이 필요하니 `install-dev.bat`을 먼저 |
+| CLAUDE.md | 전역 규칙 → `%USERPROFILE%\.claude\CLAUDE.md` |
 
 ## 사용법
 
@@ -30,12 +33,13 @@
 | VS Code + ESLint 확장 | 편집기 |
 | Claude 데스크톱 앱 | Claude Code |
 | Figma | 디자인 |
+| Python 3.15 + 꾸러미 | 교사노트 「한글 문서」 개발·설치 파일 만들기 (lxml, python-hwpx, olefile, pypdf, xlrd). 설치 직후 새 창에서 인식됨 |
 | markitdown (Python 3.13 포함) | PDF·Word·엑셀·파워포인트를 마크다운 글로 바꾸기. 새 창에서 `markitdown 파일.pdf` |
 
 - 순서: `install-dev.bat` → Claude 앱을 열고 Code 탭을 한 번 열기 → `install.bat`
 - 실행하면 각 프로그램의 사용 약관에 동의한 것으로 처리됩니다(winget 옵션).
 - 실패하면 `install-dev.bat`을 오른쪽 클릭해서 **관리자 권한으로 실행**하세요. 학교 PC처럼 관리자 권한이 없으면 Node.js와 Git이 설치되지 않을 수 있습니다.
-- 앱 코드는 받아오지 않습니다. 구글 동기화 열쇠(`src/main/sync-config.js`)는 GitHub에 올리면 안 되므로, 필요하면 USB로 따로 옮기세요.
+- 앱 코드는 받아오지 않습니다(비공개 GitHub 저장소 `dbsxo0257-cell/my-desk`, 로그인 필요. Claude에게 「깃허브에서 다운받아」라고 하면 받음). 구글 동기화 열쇠(`src/main/sync-config.js`)는 GitHub에 올리면 안 되므로, 필요하면 USB로 따로 옮기세요.
 
 ## 알아둘 점
 
